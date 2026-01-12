@@ -60,26 +60,56 @@
 //     email: "test@gmail.com"
 // })
 //************** Enums *************/
-var LoginError;
-(function (LoginError) {
-    LoginError["Unauthorized"] = "unauthorized";
-    LoginError["NoUser"] = "nouser";
-    LoginError["WrongCredentials"] = "wrongcredentials";
-    LoginError["Internal"] = "internal";
-})(LoginError || (LoginError = {}));
-const printErrorMsg = (error) => {
-    if (error == LoginError.Unauthorized) {
-        console.log("User not authorized");
+// enum LoginError {
+//     Unauthorized = "unauthorized",
+//     NoUser = "nouser",
+//     WrongCredentials = "wrongcredentials",
+//     Internal = "internal"
+// }
+// const printErrorMsg = (error: LoginError) => {
+//     if (error == LoginError.Unauthorized){
+//         console.log("User not authorized");
+//     } 
+//     else if(error == LoginError.NoUser){
+//         console.log("No user was found with that username");
+//     }
+//     else if( error == LoginError.WrongCredentials){
+//         console.log("wrong Username/Password combination");
+//     }
+//     else{
+//         console.log("internal error")
+//     }
+// };
+// printErrorMsg(LoginError.WrongCredentials);
+//***************** generics types *******************/
+//Le T coresspond au type generique, cad que c'est au moment d'instancier la classe que l'on va lui passer son type
+class StorageContainer {
+    contents;
+    constructor() {
+        this.contents = [];
     }
-    else if (error == LoginError.NoUser) {
-        console.log("No user was found with that username");
+    addItem(item) {
+        this.contents.push(item);
     }
-    else if (error == LoginError.WrongCredentials) {
-        console.log("wrong Username/Password combination");
+    getItem(index) {
+        return this.contents[index];
     }
-    else {
-        console.log("internal error");
-    }
+}
+const usernames = new StorageContainer();
+usernames.addItem("hello");
+usernames.addItem("world");
+console.log(usernames.getItem(0));
+const friendsCount = new StorageContainer();
+friendsCount.addItem(56);
+friendsCount.addItem(85);
+console.log(friendsCount.getItem(1));
+const employee = {
+    employeeId: 123,
+    startDate: new Date(),
+    name: "Flo",
+    departement: "Finance",
 };
-printErrorMsg(LoginError.WrongCredentials);
+employee.name = "Jess";
+employee.employeeId = 66666666;
+console.log(employee);
 export {};

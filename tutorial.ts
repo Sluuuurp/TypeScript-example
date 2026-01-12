@@ -113,4 +113,56 @@
 
 
 //***************** generics types *******************/
+//Le T coresspond au type generique, cad que c'est au moment d'instancier la classe que l'on va lui passer son type
 
+class StorageContainer<T> {
+    private contents: T[]
+
+    constructor(){
+        this.contents =[];
+    }
+
+    addItem(item: T): void{
+        this.contents.push(item);
+    }
+
+    getItem(index: number): T | undefined {
+        return this.contents[index];
+    }
+}
+
+const usernames = new StorageContainer<string>();
+usernames.addItem("hello")
+usernames.addItem("world")
+console.log(usernames.getItem(0))
+
+
+const friendsCount = new StorageContainer<number>();
+friendsCount.addItem(56)
+friendsCount.addItem(85)
+console.log(friendsCount.getItem(1))
+
+
+
+
+//*************** read only propreties ***********************************/
+
+interface Employee {
+    readonly employeeId: number;
+    readonly startDate: Date;
+
+    name: string;
+    departement: string;
+}
+
+const employee: Employee = {
+    employeeId: 123,
+    startDate: new Date(),
+    name: "Flo",
+    departement: "Finance",
+};
+
+employee.name = "Jess";
+employee.employeeId = 66666666
+
+console.log(employee)
